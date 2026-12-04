@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kegiatan Siswa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff4f8;
+            color: #333;
+        }
+
+        header {
+            background: #e75480;
+            color: white;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h2 {
+            font-size: 22px;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        aside {
+            width: 220px;
+            background: white;
+            padding: 20px;
+            box-shadow: 2px 0 8px #00000010;
+        }
+
+        aside h3 {
+            color: #e75480;
+            margin-bottom: 20px;
+        }
+
+        aside a {
+            display: block;
+            color: #444;
+            text-decoration: none;
+            padding: 13px 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        aside a:hover,
+        aside a.active {
+            background: #ffe0eb;
+            color: #d6336c;
+        }
+
+        main {
+            flex: 1;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #777;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            color: #e75480;
+            font-size: 28px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000008;
+            scroll-margin-top: 15px;
+        }
+
+        section h2 {
+            margin-bottom: 16px;
+            color: #d6336c;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        th {
+            background: #fff0f5;
+        }
+
+        .status {
+            color: #d6336c;
+            background: #ffe0eb;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .activity {
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .activity p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .suggestion {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #e75480;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d6336c;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            aside {
+                width: 100%;
+            }
+
+            aside a {
+                display: inline-block;
+                padding: 9px;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            .welcome h1 {
+                font-size: 22px;
+            }
+
+            .cards {
+                gap: 10px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card h2 {
+                font-size: 23px;
+            }
+
+            table {
+                min-width: 450px;
+            }
+
+            .table-wrap {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌸 Kegiatan Siswa</h2>
+    <p>Portal Informasi Sekolah</p>
+</header>
+
+<div class="container">
+
+    <aside>
+        <h3>Menu Utama</h3>
+        <a href="#dashboard" class="active">🏠 Dashboard</a>
+        <a href="#jadwal kegiatan">📅 Jadwal Kegiatan</a>
+        <a href="#lombake">🏆 Informasi Lomba</a>
+        <a href="#prestasi">⭐ Prestasi Siswa</a>
+        <a href="#saran">💬 Kotak Saran</a>
+    </aside>
+
+    <main>
+        <div class="welcome" id="dashboard">
+            <h1>Dashboard Siswa 👋</h1>
+            <p>Selamat datang di portal informasi kegiatan siswa!</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <p>📅 Total Kegiatan</p>
+                <h2 id="totalKegiatan">4</h2>
+            </div>
+
+            <div class="card">
+                <p>🏆 Informasi Lomba</p>
+                <h2>3</h2>
+            </div>
+
+            <div class="card">
+                <p>⭐ Prestasi Siswa</p>
+                <h2>12</h2>
+            </div>
+
+            <div class="card">
+                <p>💬 Saran Masuk</p>
+                <h2 id="totalSaran">0</h2>
+            </div>
+        </div>
+
+        <section id="jadwal">
+            <h2>📅 Jadwal Kegiatan Siswa</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Kegiatan</th>
+                            <th>Nama Kegiatan</th>
+                            <th>Tanggal</th>
+                            <th>Tempat</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="daftarKegiatan">
+                        <tr>
+                            <td>1</td>
+                            <td>Upacara Bendera</td>
+                            <td>Senin</td>
+                            <td>Lapangan Sekolah</td>
+                            <td><span class="status">Terjadwal</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Ekstrakurikuler</td>
+                            <td>Rabu</td>
+                            <td>Ruang Kegiatan</td>
+                            <td><span class="status">Terjadwal</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Kerja Bakti</td>
+                            <td>Jumat</td>
+                            <td>Lingkungan Sekolah</td>
+                            <td><span class="status">Terjadwal</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td>Rapat OSIS</td>
+                            <td>Sabtu</td>
+                            <td>Ruang OSIS</td>
+                            <td><span class="status">Terjadwal</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="lomba">
+            <h2>🏆 Informasi Lomba</h2>
+
+            <div class="activity">
+                <h3>Lomba Cerdas Cermat</h3>
+                <p>Ajang menguji pengetahuan dan kemampuan akademik siswa.</p>
+            </div>
+
+            <div class="activity">
+                <h3>Lomba Desain Poster</h3>
+                <p>Wadah untuk mengembangkan kreativitas dan keterampilan desain.</p>
+            </div>
+
+            <div class="activity">
+                <h3>Lomba Olahraga</h3>
+                <p>Meningkatkan sportivitas dan kerja sama antarsiswa.</p>
+            </div>
+        </section>
+
+        <section id="prestasi">
+            <h2>⭐ Prestasi Siswa</h2>
+
+            <div class="activity">
+                <h3>Juara 1 Lomba Poster</h3>
+                <p>Bidang kreativitas dan desain tingkat sekolah.</p>
+            </div>
+
+            <div class="activity">
+                <h3>Juara 2 Lomba Cerdas Cermat</h3>
+                <p>Bidang akademik antarkelas.</p>
+            </div>
+
+            <div class="activity">
+                <h3>Juara 3 Turnamen Futsal</h3>
+                <p>Bidang olahraga tingkat sekolah.</p>
+            </div>
+        </section>
+
+        <section id="saran">
+            <h2>💬 Kotak Saran Siswa</h2>
+            <p style="margin-bottom:15px;color:#777">
+                Berikan saran untuk meningkatkan kegiatan sekolah.
+            </p>
+
+            <form id="formSaran">
+                <input
+                    type="text"
+                    id="nama"
+                    placeholder="Nama siswa"
+                    required
+                >
+
+                <select id="kategori" required>
+                    <option value="">Pilih kategori saran</option>
+                    <option>Kegiatan sekolah</option>
+                    <option>Perlombaan</option>
+                    <option>Ekstrakurikuler</option>
+                    <option>Lainnya</option>
+                </select>
+
+                <textarea
+                    id="isiSaran"
+                    placeholder="Tuliskan saran kamu..."
+                    rows="4"
+                    required
+                ></textarea>
+
+                <button type="submit">Kirim Saran</button>
+            </form>
+
+            <div id="hasilSaran"></div>
+        </section>
+
+        <footer>
+            © 2026 Portal Kegiatan Siswa | Semangat Meraih Prestasi 🌸
+        </footer>
+    </main>
+</div>
+
+<script>
+    let jumlahSaran = 0;
+
+    document.getElementById("formSaran")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama").value.trim();
+            const kategori = document.getElementById("kategori").value;
+            const isi = document.getElementById("isiSaran").value.trim();
+
+            if (!nama || !kategori || !isi) {
+                alert("Semua kolom harus diisi!");
+                return;
+            }
+
+            const kotak = document.createElement("div");
+            kotak.className = "activity";
+
+            const judul = document.createElement("h3");
+            judul.textContent = nama + " — " + kategori;
+
+            const pesan = document.createElement("p");
+            pesan.textContent = isi;
+
+            kotak.appendChild(judul);
+            kotak.appendChild(pesan);
+
+            document.getElementById("hasilSaran")
+                .prepend(kotak);
+
+            jumlahSaran++;
+            document.getElementById("totalSaran").textContent =
+                jumlahSaran;
+
+            this.reset();
+            alert("Saran berhasil ditampilkan!");
+        });
+</script>
+
+</body>
+</html>
